@@ -1,7 +1,9 @@
-:root{color-scheme:light dark;--fond:#14100e;--texte:#f3ebe2;--gris:#b9ab9d;--ambre:#e8a54b}
-body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 system-ui,-apple-system,sans-serif}
+@font-face{font-family:Inter;src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--fond:#120D0B;--texte:#F4E9DC;--gris:#b9ab9d;--ambre:#FFB066}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif}
 main{max-width:720px;margin:0 auto;padding:48px 24px 80px}
-h1{font-family:Georgia,serif;font-size:2.2rem;margin:0 0 4px}h1 span{color:var(--ambre)}
-h2{margin-top:2.2em;font-size:1.25rem}p.date{color:var(--gris);margin-top:0}
+h1{font-weight:600;letter-spacing:-.02em;font-size:2.2rem;line-height:1.2;margin:0 0 4px}h1 span{color:var(--ambre)}
+h2{font-weight:600;letter-spacing:-.01em;margin-top:2.2em;font-size:1.25rem}p.date{color:var(--gris);margin-top:0}
 a{color:var(--ambre)}nav{display:flex;gap:18px;margin-bottom:28px;font-size:.95rem}
+img.logo{display:block;height:56px;width:auto;margin:0 0 20px}
 hr{border:0;border-top:1px solid #3a2e27;margin:48px 0}code{font-size:.9em}

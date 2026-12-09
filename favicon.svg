@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs><radialGradient id="halo" cx="58" cy="50" r="90" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#2E1D13"/><stop offset=".55" stop-color="#1C130E"/><stop offset="1" stop-color="#120D0B"/></radialGradient></defs>
+  <rect width="128" height="128" rx="28" fill="url(#halo)"/>
+  <g transform="translate(5.95 6.5) scale(1.15)">
+  <path d="M27.95,17.00 L27.95,83.00 L85.10,50.00 Z" fill="#A9481B" stroke="#A9481B" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M33.42,25.82 L33.42,76.98 L77.71,51.40 Z" fill="#000" fill-opacity=".28" stroke="#000" stroke-opacity=".28" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M32.58,24.43 L32.58,75.58 L76.87,50.00 Z" fill="#E2772C" stroke="#E2772C" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M38.05,33.25 L38.05,69.55 L69.48,51.40 Z" fill="#000" fill-opacity=".28" stroke="#000" stroke-opacity=".28" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M37.21,31.85 L37.21,68.15 L68.64,50.00 Z" fill="#FFB066" stroke="#FFB066" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M42.68,40.68 L42.68,62.12 L61.25,51.40 Z" fill="#000" fill-opacity=".28" stroke="#000" stroke-opacity=".28" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M41.84,39.28 L41.84,60.72 L60.41,50.00 Z" fill="#FFE4C2" stroke="#FFE4C2" stroke-width="6" stroke-linejoin="round"/></g>
+</svg>

@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DepthReel — Open-source components</title><link rel="stylesheet" href="../style.css"></head><body><main>
-<nav><a href="../index.html">DepthReel</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy policy</a></nav>
-<h1><span>Depth</span>Reel — Open-source components</h1><p class="date">FFmpeg, LGPL v2.1 or later</p>
-<p>DepthReel decodes DTS, TrueHD and other audio formats with libraries from the <a href="https://ffmpeg.org">FFmpeg</a> project, licensed under the GNU Lesser General Public License v2.1 or later. FFmpeg is built without GPL or non-free options, as a separate shared library (<code>libffmpegJNI.so</code>) loaded at run time, so it can be rebuilt and replaced. Below are the exact sources and build files used.</p>
+<title>Spatiova — Open-source components</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"></head><body><main>
+<nav><a href="../index.html">Spatiova</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy policy</a></nav>
+<h1><span>Spatio</span>va — Open-source components</h1><p class="date">FFmpeg, LGPL v2.1 or later</p>
+<p>Spatiova decodes DTS, TrueHD and other audio formats with libraries from the <a href="https://ffmpeg.org">FFmpeg</a> project, licensed under the GNU Lesser General Public License v2.1 or later. FFmpeg is built without GPL or non-free options, as a separate shared library (<code>libffmpegJNI.so</code>) loaded at run time, so it can be rebuilt and replaced. Below are the exact sources and build files used.</p>
 <h2>Downloads</h2>
 <ul>
 <li><a href="ffmpeg-6.0-573f2b81.tar.xz">ffmpeg-6.0-573f2b81.tar.xz</a> — FFmpeg, branch <code>release/6.0</code>, commit <code>573f2b81ebd97da81def2ba762e81b0328547004</code> (unmodified).<br><small>SHA-256 <code>18e1b21e7f8491a64f6609326e663367b6920e62c12b3a535df5f0d698e75623</code></small></li>
@@ -14,5 +14,5 @@
 <p>From <code>libraries/decoder_ffmpeg/src/main/jni</code>, with a link named <code>ffmpeg</code> to the FFmpeg sources and Android NDK r26b:</p>
 <p><code>./build_ffmpeg.sh &lt;module&gt;/src/main &lt;NDK&gt; darwin-x86_64 34 dca mlp truehd ac3 eac3 flac alac aac mp3 opus vorbis pcm_mulaw pcm_alaw</code></p>
 <p>then <code>./gradlew :lib-decoder-ffmpeg:assembleRelease -Pandroid.injected.build.abi=arm64-v8a</code>. The resulting <code>libffmpegJNI.so</code> replaces the one in the app (<code>lib/arm64-v8a/</code>).</p>
-<p>These files will stay available for at least three years after the last release of DepthReel. Questions: <a href="mailto:digitalysoftware@gmail.com">digitalysoftware@gmail.com</a>.</p>
+<p>These files will stay available for at least three years after the last release of Spatiova. Questions: <a href="mailto:digitalysoftware@gmail.com">digitalysoftware@gmail.com</a>.</p>
 </main></body></html>

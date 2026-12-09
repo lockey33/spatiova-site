@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Subtitles on Quest 3 video players: SRT, MKV and 3D</title><meta name="description" content="How to show subtitles in a Quest video player: matching SRT file names, embedded tracks, encoding problems and why 3D can move the text."><link rel="canonical" href="https://spatiova.app/guides/subtitles-on-quest-video-players.html"><meta property="og:type" content="article"><meta property="og:title" content="Subtitles on Quest 3 video players: SRT, MKV and 3D"><meta property="og:description" content="How to show subtitles in a Quest video player: matching SRT file names, embedded tracks, encoding problems and why 3D can move the text."><meta property="og:url" content="https://spatiova.app/guides/subtitles-on-quest-video-players.html"><meta property="og:image" content="https://spatiova.app/logo.svg"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guides.css"></head><body><main><nav><a href="../index.html">Spatiova</a><a href="../guides/">Guides</a><a href="../support.html">Support</a></nav><h1>Subtitles in Quest video players: SRT, embedded tracks and 3D</h1><p class="date">Last checked: 2026-12-09</p>
+<p><b>Short answer:</b> put a .srt file with exactly the same name as the video in the same folder, or use the subtitle track inside a MKV, and choose it in the player's subtitle menu. Players differ on embedded image subtitles and on 3D placement.</p>
+
+<h2>External files (.srt)</h2>
+<ul>
+<li>Name the subtitle like the video: <code>film.mkv</code> and <code>film.srt</code>. For several languages, add the language code: <code>film.en.srt</code>, <code>film.fr.srt</code>.</li>
+<li>If accented letters show as symbols, the file is not in UTF-8. Open it in a text editor and save it as UTF-8. Some players, including Spatiova, detect older encodings.</li>
+<li>Network sources: the subtitle must sit next to the video on the share. Plex and Jellyfin send theirs through the server.</li>
+</ul>
+
+<h2>Subtitles inside the file</h2>
+<p>MKV files can carry several text tracks (SRT, ASS) and image tracks (PGS, from Blu-ray). Text tracks are easy for players; image tracks need more support and fail in some apps. One user reported on a forum that external SRT files placed over the video displayed correctly in 3D with Whirligig, while subtitles muxed inside the file could break the 3D image in that player.</p>
+
+<h2>Subtitles and 3D</h2>
+<p>In a 3D picture, text must sit at a sensible depth: too far behind the screen it is hard to read, too far forward it makes eyes tired. Good players let you change size, height and background of the text. If your subtitles are partly cut off in 3D, raise them or reduce their size, and prefer a plain text track to burned-in subtitles.</p>
+
+<h2>Out of sync?</h2>
+<p>Use the player's subtitle delay setting (steps of 0.1 second are common) rather than editing the file, and remember the delay for that film.</p>
+<aside class="box"><h2>Where Spatiova fits</h2><p>Spatiova is one of several players that convert 2D video to 3D live on Quest 3 and 3S. It plays files, USB drives and Plex, Jellyfin, SMB and DLNA sources, with DTS and TrueHD sound, and gives you 20 minutes of 3D free before a one-time unlock. If one of the options above already does what you need, use it.</p><p>Spatiova is coming to the Meta Horizon Store.</p></aside><p class="date">Independent guide by the Spatiova team. Prices and features change: check each store page.</p></main></body></html>
