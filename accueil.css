@@ -1,0 +1,155 @@
+/* Accueil Spatiova : une soirée de cinéma. La salle est allumée, puis la lumière baisse.
+   Couleurs prises dans les salles de l'app : noir de salle, crème des écrans, ambre de la marque, velours du Salon des Arches. */
+@font-face{font-family:Inter;src:url(/fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --salle:#0E0907;      /* noir chaud de la salle éteinte */
+  --creme:#F4E9DC;      /* texte, lumière de l'écran */
+  --sourdine:#B9AB9D;   /* texte secondaire */
+  --ambre:#FFB066;      /* la marque, les actions */
+  --velours:#14291F;    /* rideaux du Salon des Arches */
+  --filet:rgba(244,233,220,.14);
+  --marge:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--salle);color:var(--creme);font:400 1.0625rem/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ambre);outline-offset:3px;border-radius:4px}
+
+/* Titres : Inter serré, grand, sans artifice. */
+h1,h2,h3{font-weight:620;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,5.4rem);max-width:16ch}
+h2{font-size:clamp(2.1rem,4.6vw,4rem);max-width:16ch}
+h3{font-size:1.0625rem;letter-spacing:-.01em;line-height:1.3;font-weight:600}
+p{margin:0;max-width:34em}
+.chapeau{font-size:clamp(1.0625rem,1.5vw,1.3rem);line-height:1.5;color:var(--creme);opacity:.9;max-width:30em}
+.discret{color:var(--sourdine);font-size:.9375rem}
+
+/* Boutons */
+.bouton{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 1.5em;border-radius:999px;font:600 1rem/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:filter .15s,background-color .15s}
+.bouton.plein{background:var(--ambre);color:#1A1009}
+.bouton.plein:hover{filter:brightness(1.08)}
+.bouton.creux{background:rgba(244,233,220,.1);color:var(--creme);box-shadow:inset 0 0 0 1px rgba(244,233,220,.28)}
+.bouton.creux:hover{background:rgba(244,233,220,.18)}
+.bouton svg{width:14px;height:14px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* En-tête : toujours là, le bouton de souhait toujours visible. */
+.entete{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:14px var(--marge);transition:background-color .3s,box-shadow .3s}
+.entete.pose{background:rgba(14,9,7,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--filet)}
+.entete .logo img{height:30px;width:auto}
+.entete nav{display:flex;gap:24px;font-size:.9375rem;margin-left:auto}
+.entete nav a{text-decoration:none;color:var(--sourdine)}
+.entete nav a:hover{color:var(--creme)}
+.entete .bouton{min-height:40px;padding:0 1.1em;font-size:.9375rem}
+@media (max-width:760px){.entete nav{display:none}.entete .bouton{margin-left:auto}}
+
+/* Ouverture : la salle, un film en relief. */
+.ouverture{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px var(--marge) clamp(40px,8vh,88px);isolation:isolate;overflow:hidden}
+.ouverture>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.ouverture::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,9,7,.55) 0%,rgba(14,9,7,0) 22%,rgba(14,9,7,0) 42%,rgba(14,9,7,.72) 70%,var(--salle) 100%)}
+.ouverture .texte{display:grid;gap:22px}
+@media (max-width:760px){.ouverture>picture img{object-position:58% 30%}.ouverture::before{background:linear-gradient(180deg,rgba(14,9,7,.5) 0%,rgba(14,9,7,0) 18%,rgba(14,9,7,.2) 36%,rgba(14,9,7,.9) 62%,var(--salle) 80%)}}
+
+/* La lumière baisse : un seul moment animé, lié au défilement. */
+.lumiere{position:relative;height:240svh}
+.lumiere .scene{position:sticky;top:0;height:100svh;overflow:hidden;display:grid}
+.lumiere picture,.lumiere img{grid-area:1/1;width:100%;height:100%;object-fit:cover}
+.lumiere .eteinte{opacity:var(--p,0)}
+.lumiere .legende{grid-area:1/1;align-self:end;padding:0 var(--marge) clamp(36px,8vh,80px);display:grid;gap:14px;background:linear-gradient(0deg,rgba(14,9,7,.85),rgba(14,9,7,0) 100%);padding-top:120px}
+.lumiere .temps{display:grid}
+.lumiere .temps p{grid-area:1/1;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.35;letter-spacing:-.01em;max-width:24em;transition:opacity .5s}
+.lumiere .temps .apres{opacity:0}
+.lumiere.baissee .temps .avant{opacity:0}
+.lumiere.baissee .temps .apres{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .lumiere{height:auto}.lumiere .scene{position:relative;height:auto;aspect-ratio:16/9;min-height:70svh}
+  .lumiere .eteinte{opacity:1}.lumiere .temps .avant{opacity:0}.lumiere .temps .apres{opacity:1}
+}
+
+/* Sections ordinaires */
+.section{padding:clamp(88px,14vh,160px) var(--marge)}
+.entree{display:grid;gap:20px;margin-bottom:clamp(40px,6vw,72px)}
+
+/* Les salles : de vraies images, nommées et marquées gratuites ou Premium. */
+.salles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px)}
+.salles figure{margin:0;display:grid;gap:12px}
+.salles img{aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.salles figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.salles .offre{font-size:.8125rem;color:var(--sourdine)}
+.salles .offre.libre{color:var(--ambre)}
+@media (max-width:900px){.salles ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.salles ul{grid-template-columns:1fr}}
+
+/* Deux colonnes : image du casque, texte. */
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.duo.inverse{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.duo.inverse>picture{order:2}
+.duo img{border-radius:8px;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.duo .texte{display:grid;gap:22px;align-content:center}
+@media (max-width:900px){.duo,.duo.inverse{grid-template-columns:1fr}.duo.inverse>picture{order:0}}
+
+.niveaux{margin:0;display:grid;gap:0;border-top:1px solid var(--filet)}
+.niveaux div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--filet)}
+.niveaux dt{font-weight:600}
+.niveaux dd{margin:0;color:var(--sourdine)}
+
+.listes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.listes ul{list-style:none;margin:10px 0 0;padding:0;color:var(--sourdine)}
+.listes li{padding:6px 0;border-bottom:1px solid var(--filet)}
+@media (max-width:520px){.listes{grid-template-columns:1fr}}
+
+/* Vie privée : le velours du Salon des Arches, une phrase. */
+.prive{background:var(--velours);text-align:left}
+.prive h2{max-width:none;font-size:clamp(2.4rem,6.6vw,6rem);line-height:1}
+.prive p{margin-top:28px}
+
+/* Prix */
+.tableau{width:100%;max-width:880px;border-collapse:collapse;font-size:1rem}
+.tableau th,.tableau td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--filet);vertical-align:top}
+.tableau thead th{font-weight:600;color:var(--sourdine);font-size:.9375rem}
+.tableau thead th:last-child{color:var(--ambre)}
+.tableau tbody th{font-weight:500;width:46%}
+.tableau td{color:var(--sourdine)}
+.tableau td.oui{color:var(--creme)}
+@media (max-width:560px){.tableau{font-size:.9375rem}.tableau th,.tableau td{padding:12px 6px}}
+
+/* Fin : la salle éteinte, le dernier appel. */
+.fin{position:relative;min-height:88svh;display:grid;align-items:center;padding:120px var(--marge);isolation:isolate;overflow:hidden}
+.fin>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,9,7,.92) 0%,rgba(14,9,7,.55) 55%,rgba(14,9,7,.2) 100%)}
+.fin .texte{display:grid;gap:22px}
+
+/* Pied */
+.pied{padding:48px var(--marge) 56px;border-top:1px solid var(--filet);display:grid;gap:18px;font-size:.9375rem;color:var(--sourdine)}
+.pied nav{display:flex;flex-wrap:wrap;gap:22px}
+.pied nav a{text-decoration:none}
+.pied nav a:hover{color:var(--creme)}
+.pied p{max-width:60em}
+
+/* Bande-annonce */
+dialog.film{padding:0;border:0;background:#000;width:min(1100px,94vw);border-radius:10px;overflow:hidden}
+dialog.film::backdrop{background:rgba(0,0,0,.82)}
+dialog.film video{display:block;width:100%;height:auto}
+dialog.film form{position:absolute;top:10px;right:10px}
+dialog.film button{min-height:40px;padding:0 1em;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:var(--creme);font:600 .9375rem Inter,sans-serif;cursor:pointer}
+.salles .apres-liste{margin-top:24px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Écran en hauteur : la salle entière en 16:9 en haut, le texte dessous, pour qu'on voie la salle et pas seulement l'écran du film. */
+@media (max-aspect-ratio:1/1) and (prefers-reduced-motion:no-preference){
+  .lumiere .scene{grid-template-rows:auto auto;align-content:center;padding-top:64px;background:var(--salle)}
+  .lumiere picture,.lumiere img{grid-area:1/1;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .lumiere .legende{grid-area:2/1;align-self:start;padding-top:28px;background:none}
+}
+/* Écran en hauteur : l'image d'ouverture garde le dragon et l'écran entiers en haut, le texte dessous. */
+@media (max-aspect-ratio:1/1){
+  .ouverture>picture img{inset:auto;top:64px;left:0;height:auto;aspect-ratio:4/3;object-position:62% 50%}
+  .ouverture::before{background:linear-gradient(180deg,var(--salle) 0,rgba(14,9,7,0) 64px,rgba(14,9,7,0) calc(64px + 52vw),var(--salle) calc(64px + 75vw))}
+}
+/* Écran large : un voile à gauche garde le titre lisible devant l'écran lumineux. */
+@media (min-aspect-ratio:1/1){
+  .ouverture::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,9,7,.82) 0,rgba(14,9,7,.5) 34%,rgba(14,9,7,0) 58%)}
+}
